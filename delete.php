@@ -35,7 +35,7 @@
         <input type="hidden" name="student_id" value="<?= isset($_GET['id']) ? htmlspecialchars($_GET['id']) : '' ?>">
           <div class="d-flex justify-content-between">
             <input type="submit" name="delete" value="delete" class="btn btn-danger">
-            <input type="reset" name="cancel" value="cancel" class="btn btn-secondary">
+            <input type="submit" name="cancel" value="cancel" class="btn btn-secondary" formnovalidate>
           </div>
         </form>
       </div>
@@ -45,6 +45,12 @@
 </body>
 </html>
 <?php
+
+          if(isset($_POST['cancel'])){
+      header("Location: index.php");
+      exit;
+    }
+
     if(isset($_POST["delete"])){
         try{
             $stmt = $pdo->prepare("DELETE FROM students WHERE id = :student_id");
